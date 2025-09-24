@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4-piece Photo Collage</title>
+  <style>
+    :root{
+      --gap: 14px;
+      --radius: 18px;
+      --bg: #0f1724;
+      --card-bg: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --accent: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    /* page */
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:24px;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,170,120,0.04), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(120,180,255,0.02), transparent),
+                  var(--bg);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #f7f7fb;
+      padding: 36px;
+      box-sizing: border-box;
+    }
+
+    .container{
+      width: min(980px, 96vw);
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* header area */
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 12px;
+    }
+    .title{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:20px;
+      background: linear-gradient(135deg,#ff8a00,#ff3d81);
+      box-shadow: 0 6px 18px rgba(255,61,129,0.12);
+    }
+    .title h1{ margin:0; font-size:18px; letter-spacing:0.2px; }
+    .title p{ margin:0; color: #cbd5e1; font-size:13px; opacity:0.9; }
+
+    /* grid: 2x2 */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--gap);
+      align-items: stretch;
+    }
+
+    .cell{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      min-height: 220px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+      cursor:pointer;
+      transition: transform .38s cubic-bezier(.2,.9,.25,1), box-shadow .28s;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      user-select:none;
+    }
+    .cell:hover{
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 20px 40px rgba(2,6,23,0.6);
+    }
+
+    /* each image */
+    .cell img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      transition: transform .9s ease;
+      will-change: transform;
+      transform-origin: center center;
+    }
+    .cell:hover img{ transform: scale(1.06) rotate(-0.8deg); }
+
+    /* decorative masks — make each cell look unique */
+    .cell.one img{ clip-path: polygon(0 0,100% 0,100% 85%,0 100%); }
+    .cell.two img{ clip-path: polygon(0 0,100% 4%,100% 100%,0 100%); transform-origin: left; }
+    .cell.three img{ clip-path: circle(55% at 68% 28%); }
+    .cell.four img{ clip-path: polygon(6% 0,100% 0,94% 100%,0 100%); }
+
+    /* overlay text + button */
+    .overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      pointer-events:none;
+    }
+    .meta{
+      padding: 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      pointer-events:auto;
+    }
+    .caption{
+      background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.45));
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:13px;
+      backdrop-filter: blur(6px);
+    }
+
+    .upload-btn{
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #fff;
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      cursor:pointer;
+      pointer-events:auto;
+    }
+    .upload-btn:hover{ transform: translateY(-2px); }
+
+    /* center small label (poem / logo) */
+    .center-label{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%,-50%);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      font-weight:600;
+      pointer-events:none;
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+
+    /* footer controls */
+    .controls{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .left-group{ display:flex; gap:10px; align-items:center; }
+    .btn{
+      background: linear-gradient(90deg,#06b6d4,#7c3aed);
+      border:none;
+      color:white;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 8px 26px rgba(124,58,237,0.18);
+    }
+    .btn.ghost{
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* small caption under each cell for accessibility */
+    .cell .label-bottom{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      font-size:12px;
+      background: rgba(0,0,0,0.28);
+      padding:5px 8px;
+      border-radius:8px;
+      pointer-events:none;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .grid{ grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
+      .container{ padding:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="4 piece collage editor">
+    <div class="header">
+      <div class="title">
+        <div class="logo" aria-hidden="true">CG</div>
+        <div>
+          <h1>curious</h1>
+          <p>A person who has good nature</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button id="download" class="btn">Jaif Khan</button>
+        <button id="reset" class="btn ghost">Reset</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <figure class="cell one" data-index="0" tabindex="0" title="Click to replace image">
+        <img src="image/img1.jpg" alt="collage photo 1"/>
+        <div class="overlay">
+          <div class="meta">
+            <span class="caption">Father & Son</span>
+            <label class="upload-btn" aria-hidden="false">Replace<input type="file" accept="image/*" style="display:none" /></label>
+          </div>
+          <div class="center-label">Walid • یادیں</div>
+        </div>
+        <figcaption class="label-bottom">Tile 1</figcaption>
+      </figure>
+
+      <figure class="cell two" data-index="1" tabindex="0" title="Click to replace image">
+        <img src="image/img7.jpg" alt="collage photo 2"/>
+        <div class="overlay">
+          <div class="meta">
+            <span class="caption">Brotherhood</span>
+            <label class="upload-btn">Replace<input type="file" accept="image/*" style="display:none" /></label>
+          </div>
+          <div class="center-label">Bhai • प्यार</div>
+        </div>
+        <figcaption class="label-bottom">Tile 2</figcaption>
+      </figure>
+
+      <figure class="cell three" data-index="2" tabindex="0" title="Click to replace image">
+        <img src="image/img4.jpg"/>

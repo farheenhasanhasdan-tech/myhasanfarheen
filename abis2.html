@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4-piece Grid Layout</title>
+  <style>
+    :root{
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --accent: #6c63ff;
+      --muted: #6b7280;
+      --radius: 14px;
+      --gap: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:#222;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      min-height:100vh;
+      padding:36px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap);
+    }
+
+    /* Responsive: single column on small screens */
+    @media (max-width:700px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background:var(--card);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 6px 20px rgba(15,20,30,0.06);
+      display:flex;
+      flex-direction:column;
+      transition: transform .28s ease, box-shadow .28s ease;
+      cursor: pointer;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(15,20,30,0.12);
+    }
+
+    .card .imgwrap{
+      width:100%;
+      aspect-ratio: 16/11; /* keeps consistent height */
+      background:linear-gradient(120deg, #e9e8ff, #fff);
+      display:block;
+    }
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card .body{
+      padding:18px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .title{
+      margin:0 0 8px 0;
+      font-size:1.05rem;
+      font-weight:600;
+      color:#111827;
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:.92rem;
+      color:var(--muted);
+    }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+    }
+
+    .badge{
+      padding:6px 10px;
+      background:rgba(108,99,255,0.12);
+      color:var(--accent);
+      border-radius:999px;
+      font-weight:600;
+      font-size:.85rem;
+    }
+
+    .cta{
+      border:0;
+      background:var(--accent);
+      color:white;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* Optional: make left column image-heavy layout */
+    .layout-split .card{
+      flex-direction:row;
+      align-items:stretch;
+    }
+    .layout-split .imgwrap{
+      width:45%;
+      aspect-ratio: auto;
+      min-height:180px;
+    }
+    .layout-split .body{ padding:20px; width:55% }
+
+    @media (max-width:900px){
+      .layout-split .card{ flex-direction:column; }
+      .layout-split .imgwrap{ width:100%; min-height:auto; }
+      .layout-split .body{ width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Remove class layout-split if you want all cards stacked style -->
+    <div class="grid layout-split">
+      <div class="card">
+        <div class="imgwrap">
+          <img src="image/abish2.jpg" alt="Photo 1">
+        </div>
+        <div class="body">
+          <div>
+            <h3 class="title">Member 1</h3>
+            <p class="subtitle"><h1>imtiyaz hasan</h1><br/>
+			<b> दिल में अगर जज़्बा हो सच्चा,
+तो मुश्किल भी लगती है अच्छा।
+
+राहों में चाहे काँटे हों कितने,
+हौसला कहता है — "रुकना मत, बढ़ते रहना।"
+
+जज़्बा वही है जो गिरकर भी उठाता है,
+और हर हार को जीत में बदल जाता है।</b></p>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgwrap">
+          <img src="image/son.jpg" alt="Photo 2">
+        </div>
+        <div class="body">
+          <div>
+            <h3 class="title">Member 2</h3>
+            <p class="subtitle"><h1>🌹 वालिद  🌹</h1><br/><b>
+
+वालिद के बिना घर अधूरा सा लगता है,
+उनके बिना हर कोना सूना सा लगता है।
+
+वो थककर भी हमारे लिए मेहनत करते हैं,
+हमारी खुशियों के लिए अपनी ख़्वाहिशें छोड़ देते हैं।</b></p>
+          </div>
+         
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgwrap">
+          <img src="image/arhan.jpg" alt="Photo 3">
+        </div>
+        <div class="body">
+          <div>
+            <h3 class="title"><h1>Arhan brother<h1></h3>
+            <p class="subtitle"><b>भाई वो है जो मुश्किल राह आसान कर देता है,
+हर दर्द में हँसाकर दिल को हल्का कर देता है।
+
+लड़ाई चाहे कितनी भी क्यों न हो आपस में,
+पर कोई और तकलीफ़ दे तो सबसे पहले ढाल बन जाता है।
+
+भाई सिर्फ़ खून का रिश्ता नहीं होता,
+वो दोस्त, रहबर और हमसफ़र होता है।</b></p>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgwrap">
+          <img src="image/shny.jpg" alt="Photo 4">
+        </div>
+        <div class="body">
+          <div>
+            <h3 class="title">Shanaya</h3>
+            <p class="subtitle"><h1>sister</h1><b>Shanaya की हँसी है कमाल,
+जहाँ जाती वहाँ फैलती धमाल,
+काम में थोड़ी लेट, पढ़ाई में smart,
+पर मज़ाक में full-on superstar! 😄</b></p>
+          </div>
+          <div class="meta">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+</body>
+</html>
